@@ -1,0 +1,106 @@
+# GNS3 Security Lab - Git Ignore File
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.Python
+env/
+venv/
+ENV/
+.venv
+
+# Virtual environments
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Flask
+instance/
+.webassets-cache
+
+# Logs
+*.log
+logs/
+*.log.*
+/var/log/
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.pydevproject
+.settings/
+
+# GNS3 specific
+*.gns3project
+*.gns3/
+*.pcap
+captures/
+
+# VM Images (too large for git)
+*.vmdk
+*.vdi
+*.qcow2
+*.vhd
+*.iso
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.bak
+*.backup
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Credentials (if any)
+credentials.txt
+passwords.txt
+*.key
+*.pem
+*.crt
+
+# Configuration overrides
+local_settings.py
+config_local.py
+
+# Documentation build
+docs/_build/
+site/
+
+# Test coverage
+.coverage
+.coverage.*
+htmlcov/
+.pytest_cache/
+.tox/
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+

@@ -1,0 +1,12 @@
+# GNS3 Security Lab - Python Dependencies
+# Install with: pip install -r requirements.txt
+
+# Dashboard Backend
+Flask==2.3.0
+Werkzeug==2.3.0
+
+# Optional: For enhanced features
+# psutil==5.9.5          # System monitoring
+# requests==2.31.0       # HTTP requests
+# python-dateutil==2.8.2 # Date parsing
+

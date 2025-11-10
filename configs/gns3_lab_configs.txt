@@ -1,0 +1,204 @@
+# GNS3 Security Lab - Quick Configuration Reference
+
+## Network Configuration
+
+### Simple Topology (Recommended for Beginners)
+Network: 192.168.100.0/24
+Gateway: N/A (switch only)
+
+Kali Linux:
+  IP: 192.168.100.10
+  Netmask: 255.255.255.0
+  Gateway: N/A
+
+Metasploitable:
+  IP: 192.168.100.20
+  Netmask: 255.255.255.0
+  Gateway: N/A
+
+### Advanced Topology (With Router)
+Student Network: 192.168.1.0/24
+Server Network: 192.168.2.0/24
+
+Router Configuration:
+  eth0 (to student): 192.168.1.1/24
+  eth1 (to server): 192.168.2.1/24
+
+Kali Linux:
+  IP: 192.168.1.10
+  Netmask: 255.255.255.0
+  Gateway: 192.168.1.1
+
+Metasploitable:
+  IP: 192.168.2.20
+  Netmask: 255.255.255.0
+  Gateway: 192.168.2.1
+
+## Default Credentials
+
+Kali Linux:
+  Username: kali
+  Password: kali
+  Root: sudo su (or sudo -i)
+
+Metasploitable 2:
+  Username: msfadmin
+  Password: msfadmin
+
+DVWA (on Metasploitable):
+  URL: http://192.168.100.20/dvwa
+  Username: admin
+  Password: password
+
+## Quick Commands Reference
+
+### Network Configuration (Linux)
+
+# Temporary IP configuration
+sudo ip addr add 192.168.100.10/24 dev eth0
+sudo ip link set eth0 up
+
+# Check IP
+ip addr show
+ifconfig
+
+# Test connectivity
+ping 192.168.100.20
+
+### Basic Scanning Commands
+
+# Host discovery
+nmap -sn 192.168.100.0/24
+
+# Quick port scan
+nmap 192.168.100.20
+
+# Comprehensive scan
+nmap -A -p- 192.168.100.20
+
+# Vulnerability scan
+nmap --script vuln 192.168.100.20
+
+### Service Enumeration
+
+# HTTP
+nikto -h http://192.168.100.20
+dirb http://192.168.100.20
+
+# SMB
+enum4linux 192.168.100.20
+
+# All services
+nmap -sV -sC 192.168.100.20
+
+### Metasploit Quick Start
+
+# Start Metasploit
+msfconsole
+
+# Basic commands
+search [term]
+use [exploit_path]
+show options
+set RHOSTS [target_ip]
+set LHOST [your_ip]
+exploit
+
+# Example exploit
+use exploit/unix/ftp/vsftpd_234_backdoor
+set RHOSTS 192.168.100.20
+exploit
+
+## GNS3 VM Requirements
+
+Minimum:
+  RAM: 2GB
+  CPU: 2 cores
+  Disk: 20GB
+
+Recommended:
+  RAM: 4-8GB
+  CPU: 4 cores
+  Disk: 50GB
+
+Kali Linux VM:
+  RAM: 2-4GB
+  CPU: 2 cores
+  Disk: 20GB
+
+Metasploitable VM:
+  RAM: 512MB-1GB
+  CPU: 1 core
+  Disk: 8GB
+
+## Useful File Paths (Kali Linux)
+
+Wordlists:
+  /usr/share/wordlists/rockyou.txt
+  /usr/share/wordlists/dirbuster/
+  /usr/share/seclists/
+
+Scripts:
+  /usr/share/nmap/scripts/
+
+Metasploit:
+  /usr/share/metasploit-framework/
+
+## Common Issues and Fixes
+
+Issue: VMs can't communicate
+Fix: 
+  - Check GNS3 cables are connected
+  - Verify IP configurations
+  - Ensure VMs are on same network
+
+Issue: Metasploit exploit fails
+Fix:
+  - Initialize database: msfdb init
+  - Update Metasploit: msfupdate
+  - Check target service is running
+
+Issue: GNS3 VM won't start
+Fix:
+  - Enable virtualization in BIOS (VT-x/AMD-V)
+  - Increase allocated RAM
+  - Check VirtualBox/VMware is running
+
+## Lab Safety Checklist
+
+[ ] GNS3 VMs are in isolated network mode
+[ ] No connection to production networks
+[ ] No internet access for vulnerable machines
+[ ] Firewall enabled on host machine
+[ ] Students understand legal/ethical boundaries
+[ ] Lab has clear usage policy
+[ ] Snapshots taken before exercises
+[ ] Regular backups of configurations
+
+## Exercise Progression (Recommended Order)
+
+Week 1: Network Discovery & Scanning
+  - Exercise 1: Network Discovery
+  - Exercise 2: Port Scanning
+
+Week 2: Service Enumeration
+  - Exercise 3: Service Enumeration
+  - Exercise 4: Vulnerability Scanning
+
+Week 3: Basic Exploitation
+  - Exercise 5: Metasploit Basics
+  - Exercise 6: Password Cracking
+
+Week 4: Web Application Security
+  - Exercise 7: Web App Testing
+  - Exercise 8: SQL Injection
+
+Week 5: Advanced Topics
+  - Exercise 9: Network Sniffing
+  - Exercise 10: Post-Exploitation
+
+Week 6: Defense & Mitigation
+  - System hardening
+  - IDS/IPS implementation
+  - Security monitoring
+
