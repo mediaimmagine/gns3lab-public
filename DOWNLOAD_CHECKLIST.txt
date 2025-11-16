@@ -1,0 +1,145 @@
+================================================================================
+    GNS3 SECURITY LAB - VM DOWNLOAD CHECKLIST
+================================================================================
+
+Date Started: November 10, 2025
+Download Location: C:\Users\<YourUsername>\Downloads\GNS3_Lab_VMs\
+
+================================================================================
+DOWNLOAD STATUS
+================================================================================
+
+[ ] 1. KALI LINUX (~3 GB) - Attacker Machine
+    URL: https://www.kali.org/get-kali/#kali-virtual-machines
+    What to download: VMware version (pre-built)
+    File: kali-linux-2024.x-vmware-amd64.7z (or .zip)
+    Expected size: 2.5-3.5 GB
+    Status: _______________
+    Notes: 
+
+[ ] 2. OPNSENSE (~500 MB) - Firewall
+    URL: https://opnsense.org/download/
+    What to download: 
+      - Architecture: amd64
+      - Image type: vga
+      - Mirror: Choose closest
+    File: OPNsense-XX.X-dvd-amd64.iso
+    Expected size: 400-600 MB
+    Status: _______________
+    Notes: 
+
+[ ] 3. METASPLOITABLE 2 (~800 MB) - Victim Machine
+    URL: https://sourceforge.net/projects/metasploitable/files/Metasploitable2/
+    What to download: metasploitable-linux-2.0.0.zip
+    File: metasploitable-linux-2.0.0.zip
+    Expected size: 700-900 MB
+    Status: _______________
+    Notes: 
+
+[ ] 4. UBUNTU SERVER 22.04 (~1.5 GB) - Log Server
+    URL: https://ubuntu.com/download/server
+    What to download: ubuntu-22.04.x-live-server-amd64.iso
+    File: ubuntu-22.04.x-live-server-amd64.iso
+    Expected size: 1.4-1.8 GB
+    Status: _______________
+    Notes: 
+
+================================================================================
+TOTAL DOWNLOAD SIZE: ~6 GB
+ESTIMATED TIME: 30-60 minutes (depends on internet speed)
+================================================================================
+
+================================================================================
+POST-DOWNLOAD TASKS
+================================================================================
+
+EXTRACTION:
+[ ] Kali Linux - Extract .7z/.zip to Virtual Machines folder
+[ ] Metasploitable 2 - Extract .zip to Virtual Machines folder
+[ ] OPNsense - Keep as ISO (no extraction needed)
+[ ] Ubuntu Server - Keep as ISO (no extraction needed)
+
+ORGANIZATION:
+[ ] Move Kali to: C:\Users\<YourUsername>\Documents\Virtual Machines\Kali_Linux\
+[ ] Move Metasploitable to: C:\Users\<YourUsername>\Documents\Virtual Machines\Metasploitable2\
+[ ] Move OPNsense ISO to: C:\Users\<YourUsername>\Documents\Virtual Machines\OPNsense\
+[ ] Move Ubuntu ISO to: C:\Users\<YourUsername>\Documents\Virtual Machines\Ubuntu_LogServer\
+
+VERIFICATION:
+[ ] All files downloaded completely
+[ ] Archive files extract without errors
+[ ] File sizes match expected sizes
+[ ] All VMs organized in proper folders
+
+================================================================================
+NEXT STEPS AFTER DOWNLOAD
+================================================================================
+
+[ ] Install GNS3 application (if not already done)
+[ ] Configure GNS3 to use "GNS3 GENERICA" VM
+[ ] Import downloaded VMs to GNS3
+[ ] Follow setup guide: SETUP_ON_NEW_PC.md
+[ ] Build lab topology
+[ ] Configure networks
+[ ] Deploy dashboard
+[ ] Start attacking! 🎯
+
+================================================================================
+QUICK REFERENCE
+================================================================================
+
+System Specs:
+  ✅ RAM: 64 GB (plenty!)
+  ✅ CPU: 16 cores (excellent!)
+  ✅ Disk Free: 302 GB (more than enough!)
+  ✅ VMware: Installed and running
+  ✅ GNS3 VM: Ready (32 GB RAM, 4 cores)
+
+Download Folder:
+  C:\Users\<YourUsername>\Downloads\GNS3_Lab_VMs\
+
+Project Folder:
+  C:\Users\<YourUsername>\Documents\gns3securitylab\
+
+Documentation:
+  - VM_DOWNLOAD_GUIDE.md (detailed instructions)
+  - SETUP_ON_NEW_PC.md (setup after download)
+  - QUICKSTART_ATTACK_LAB.md (complete setup guide)
+
+================================================================================
+TIPS
+================================================================================
+
+✅ Download in order: Small files first (OPNsense, Metasploitable)
+✅ Use download manager for large files
+✅ Verify file sizes after download
+✅ Keep ISO files (don't delete after use)
+✅ Test extraction before deleting archives
+✅ Read documentation while downloading
+
+================================================================================
+TROUBLESHOOTING
+================================================================================
+
+Download Failing?
+  → Use download manager with resume capability
+  → Try different time of day
+  → Check internet connection
+
+Can't Extract?
+  → Install 7-Zip from https://www.7-zip.org/
+  → Ensure enough disk space (need ~15 GB free for extraction)
+
+Wrong File Size?
+  → Re-download the file
+  → Check if browser saved error page instead
+
+================================================================================
+
+Good luck with your downloads! 🚀
+
+Next: Follow SETUP_ON_NEW_PC.md after all downloads complete.
+
+================================================================================
+
+

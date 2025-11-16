@@ -4,6 +4,28 @@
 
 ---
 
+## ⚠️ **CRITICAL: Read Before Starting!**
+
+### **Rule #1: VM Location** 🔥 **MOST IMPORTANT!**
+
+**All VMs MUST be in:**
+```
+C:\Users\<YourUsername>\Documents\Virtual Machines\
+```
+
+**DO NOT:**
+- ❌ Download to Downloads folder
+- ❌ Extract to Desktop
+- ❌ Use any other location
+
+**WHY:** GNS3 only scans the Virtual Machines directory!
+
+**This is the #1 cause of "VMs don't appear in GNS3" problems!**
+
+**📖 Full explanation:** `COMMON_ISSUES_AND_SOLUTIONS.md`
+
+---
+
 ## ✅ Prerequisites Already Done
 
 On your new PC, you already have:

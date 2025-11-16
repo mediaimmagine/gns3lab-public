@@ -23,6 +23,92 @@
 
 ---
 
+## ⚠️ **CRITICAL WARNINGS**
+
+### **1. Path Conventions**
+
+This documentation uses **generic path placeholders** for portability across different users and systems.
+
+**When you see:** `C:\Users\<YourUsername>\`  
+**Replace with:** Your actual Windows username (e.g., `C:\Users\student01\`)
+
+**📖 Read the complete guide:** [`PATH_CONVENTIONS.md`](PATH_CONVENTIONS.md)
+
+**Quick check - Find your username:**
+```powershell
+echo %USERNAME%
+# Or in PowerShell:
+$env:USERNAME
+```
+
+### **2. VM Location Requirement** 🔥 **CRITICAL!**
+
+**⚠️ VMs MUST be placed in the standard Virtual Machines directory!**
+
+**Required location:**
+```
+C:\Users\<YourUsername>\Documents\Virtual Machines\
+```
+
+**Common mistake that breaks everything:**
+- ❌ Downloading VMs to `Downloads\` folder
+- ❌ Extracting to Desktop or other locations
+- ❌ Leaving VMs in temporary folders
+
+**Result:** VMware will work, BUT **GNS3 won't see the VMs!**
+
+**Solution:** ALWAYS download/move VMs to:
+```
+C:\Users\<YourUsername>\Documents\Virtual Machines\[VM_Name]\
+```
+
+**📖 See troubleshooting:** [`COMMON_ISSUES_AND_SOLUTIONS.md`](COMMON_ISSUES_AND_SOLUTIONS.md)
+
+### **3. GNS3 Version Matching** 🔥 **CRITICAL!**
+
+**⚠️ GNS3 application and GNS3 VM MUST be the same version!**
+
+**Version mismatch errors:**
+```
+Error: GNS3 version 2.2.54 is not the same as GNS3 VM version 2.2.49
+Cannot create nodes
+Cannot add devices to topology
+```
+
+**Solutions:**
+- **Option 1 (Recommended):** Use local server (no VM needed for this lab)
+- **Option 2:** Downgrade GNS3 app to match VM version
+- **Option 3:** Download matching GNS3 VM version
+
+**When downloading:**
+- ✅ **Check versions match** before installation
+- ✅ GNS3 app from: https://gns3.com/software/download
+- ✅ GNS3 VM from: https://gns3.com/software/download-vm
+- ✅ Both must be **same version number** (e.g., both 2.2.49)
+
+**📖 See troubleshooting:** [`COMMON_ISSUES_AND_SOLUTIONS.md`](COMMON_ISSUES_AND_SOLUTIONS.md) Issue #9
+
+### **4. VMware/GNS3 Conflict** ⚠️ **IMPORTANT!**
+
+**⚠️ When using GNS3 VM: VMware and GNS3 cannot both be open!**
+
+**Error you'll see:**
+```
+"The VM appears in use"
+"GNS3 VM is already being used"
+```
+
+**The Golden Rule:**
+- ❌ Don't open VMware while GNS3 is running
+- ❌ Don't open GNS3 while VMware is open
+- ✅ Close one before opening the other
+
+**Or:** Use local server (no VM needed) - avoids this problem entirely!
+
+**📖 See troubleshooting:** [`COMMON_ISSUES_AND_SOLUTIONS.md`](COMMON_ISSUES_AND_SOLUTIONS.md) Issue #10
+
+---
+
 ## 🎯 Overview
 
 This GNS3 security lab provides a complete environment for learning and demonstrating:
@@ -239,8 +325,13 @@ GNS3-Security-Lab/
 │       └── dashboard.html           # Beautiful web interface
 │
 ├── 📂 scripts/                      # Automation & analysis tools
+│   ├── Start-GNS3.ps1               # ⭐ Safely start GNS3 (removes locks)
+│   ├── Start-GNS3.bat               # Batch wrapper for Start-GNS3.ps1
+│   ├── Stop-GNS3.ps1                # ⭐ Safely stop GNS3 (releases locks)
+│   ├── Stop-GNS3.bat                # Batch wrapper for Stop-GNS3.ps1
 │   ├── setup_log_server.sh          # One-command Ubuntu setup
-│   └── firewall_log_analyzer.py     # CLI log analysis tool
+│   ├── firewall_log_analyzer.py     # CLI log analysis tool
+│   └── README_SCRIPTS.md            # Scripts documentation
 │
 └── 📂 configs/                      # Configuration examples
     └── gns3_lab_configs.txt         # Quick reference configs
@@ -251,6 +342,37 @@ GNS3-Security-Lab/
 ## 🎮 Usage
 
 ### Starting the Lab
+
+#### **⭐ Recommended: Use the Automated Scripts**
+
+**Start GNS3 safely:**
+```powershell
+# Navigate to scripts folder
+cd C:\Users\<YourUsername>\Documents\gns3securitylab\scripts
+
+# Run the start script (handles locks, conflicts, etc.)
+.\Start-GNS3.ps1
+```
+
+**Or simply double-click:** `Start-GNS3.bat` in the `scripts` folder
+
+**Stop GNS3 safely:**
+```powershell
+# When finished working
+.\Stop-GNS3.ps1
+```
+
+**Or double-click:** `Stop-GNS3.bat`
+
+**Benefits:**
+- ✅ Automatically removes lock files
+- ✅ Detects VMware conflicts
+- ✅ Cleans up stuck processes
+- ✅ Prevents "VM already in use" errors
+
+📖 **See:** [`scripts/README_SCRIPTS.md`](scripts/README_SCRIPTS.md) for detailed documentation
+
+#### **Manual Method (Alternative)**
 
 1. **Open GNS3** on your new PC
 2. **Open project**: `Attack_Lab` (or your project name)
