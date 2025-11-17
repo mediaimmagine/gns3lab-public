@@ -1,0 +1,54 @@
+# IOSv Router Configuration - With Zeek Monitoring Interface
+# For GNS3 Security Lab
+
+conf t
+ hostname R-SECURITY-LAB
+ no ip domain-lookup
+ ip cef
+
+!
+! Kali LAN
+interface GigabitEthernet0/0
+ description LAN-KALI
+ ip address 10.0.20.1 255.255.255.0
+ ip nat inside
+ no shutdown
+!
+! Metasploitable LAN
+interface GigabitEthernet0/1
+ description LAN-METASPLOITABLE
+ ip address 10.0.10.1 255.255.255.0
+ ip nat inside
+ no shutdown
+!
+! Internet Uplink
+interface GigabitEthernet0/2
+ description UPLINK-INTERNET
+ ip address 192.168.122.2 255.255.255.0
+ ip nat outside
+ no shutdown
+!
+! Monitoring LAN (for Zeek VM)
+interface GigabitEthernet0/3
+ description LAN-MONITORING-ZEEK
+ ip address 10.0.30.1 255.255.255.0
+ no shutdown
+!
+! NAT Configuration
+access-list 10 permit 10.0.10.0 0.0.0.255
+access-list 10 permit 10.0.20.0 0.0.0.255
+!
+ip nat inside source list 10 interface GigabitEthernet0/2 overload
+!
+! Default Route
+ip route 0.0.0.0 0.0.0.0 192.168.122.1
+!
+! Optional: SPAN Configuration (if supported)
+! Uncomment if your IOSv supports SPAN
+! monitor session 1 source interface GigabitEthernet0/0 both
+! monitor session 1 source interface GigabitEthernet0/1 both
+! monitor session 1 destination interface GigabitEthernet0/3
+!
+end
+write memory
+

@@ -322,6 +322,49 @@ nmap [Metasploitable_IP]
 
 ---
 
+---
+
+## 🔍 **Zeek Integration (Latest Session)**
+
+### **Zeek Network Security Monitor Integration** ✅
+
+**Objective:** Integrate Zeek (formerly Bro) for network traffic monitoring and attack log analysis
+
+**Completed:**
+1. **Comprehensive Integration Guide Created:**
+   - `ZEEK_INTEGRATION_GUIDE.md` - Complete step-by-step guide
+   - Covers installation, configuration, and usage
+   - Includes student exercises and troubleshooting
+
+2. **Topology Design:**
+   - Added monitoring LAN: `10.0.30.0/24`
+   - Zeek VM IP: `10.0.30.10/24`
+   - Router interface: `Gi0/3` at `10.0.30.1/24`
+
+3. **Configuration Files:**
+   - `configs/iosv_zeek_config.txt` - Updated IOSv config with monitoring interface
+   - `ZEEK_QUICK_REFERENCE.md` - Quick command reference for students
+
+4. **Monitoring Strategy:**
+   - Network Tap method (recommended for GNS3)
+   - SPAN port option (if router supports it)
+   - Promiscuous mode monitoring
+
+**Key Features:**
+- Passive network monitoring
+- Detailed log generation (conn.log, http.log, dns.log, etc.)
+- Attack detection and analysis
+- Protocol analysis
+- Security notice generation
+
+**Next Steps:**
+- Create Ubuntu Zeek VM template in GNS3
+- Install and configure Zeek
+- Test with attack scenarios
+- Prepare student lab exercises
+
+---
+
 **Session End:** Current Date  
-**Next Session:** Configure Metasploitable, verify connectivity, begin security testing  
-**Status:** ✅ Router and Kali configured, ready to continue
+**Next Session:** Create Zeek VM, install Zeek, configure monitoring, test with attacks  
+**Status:** ✅ Zeek integration guide complete, ready for implementation
