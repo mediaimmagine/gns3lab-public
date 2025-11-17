@@ -366,5 +366,15 @@ nmap [Metasploitable_IP]
 ---
 
 **Session End:** Current Date  
-**Next Session:** Create Zeek VM, install Zeek, configure monitoring, test with attacks  
-**Status:** ✅ Zeek integration guide complete, ready for implementation
+**Next Session:** Install Security Onion or Ubuntu Cloud Guest, configure Zeek monitoring, test with attacks  
+**Status:** ✅ Zeek integration guides complete, ready for VM setup
+
+---
+
+## 📝 **Today's Session Notes**
+
+- Created comprehensive Zeek integration documentation
+- Discussed Security Onion vs Ubuntu + manual Zeek installation
+- Identified Security Onion 16.04 in GNS3 registry (may be outdated)
+- Recommended checking for newer Security Onion version or using Ubuntu Cloud Guest
+- All documentation saved and backed up to GitHub
