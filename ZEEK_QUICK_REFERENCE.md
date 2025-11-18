@@ -163,3 +163,4 @@ sudo chmod -R 755 /opt/zeek/logs
 
 **Quick Help:** Run `zeek-logs.sh` for interactive log viewer
 
+
